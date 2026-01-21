@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+  /* Dark Mode (Default) */
+  --bg-primary: #0f172a;
+  /* Deep Navy/Charcoal */
+  --bg-secondary: #1e293b;
+  /* Lighter Navy */
+  --text-primary: #f1f5f9;
+  /* Off-white */
+  --text-secondary: #94a3b8;
+  /* Muted Blue-Grey */
+  --accent-primary: #00f3ff;
+  /* Electric Blue */
+  --accent-secondary: #00ff9d;
+  /* Neon Emerald */
+  --glass-bg: rgba(30, 41, 59, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-heading: 'Inter', sans-serif;
+}
+
+[data-theme='light'] {
+  /* Premium Gradient Background */
+  --bg-primary: #f8fafc;
+  --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  --bg-secondary: rgba(255, 255, 255, 0.8);
+  /* Semi-transparent for layering */
+
+  --text-primary: #0f172a;
+  /* Deep Navy */
+  --text-secondary: #475569;
+  /* Slate Grey */
+
+  /* Luxury Accents */
+  --accent-primary: #0369a1;
+  /* Rich Blue */
+  --accent-secondary: #0f766e;
+  /* Deep Teal */
+
+  /* Premium Glass */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --font-heading: 'Playfair Display', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Apply Gradient Background in Light Mode */
+[data-theme='light'] body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  /* Parallax-like feel */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  transition: font-family 0.3s ease;
+}
+
+/* Light Mode Typography Refinements */
+[data-theme='light'] body {
+  letter-spacing: 0.01em;
+}
+
+/* Text Gradient for Light Mode Headings */
+[data-theme='light'] h1,
+[data-theme='light'] h2 {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Glassmorphism Utility */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  /* Inner glow/border */
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  /* Shimmering border */
+}
+
+/* Cyber Glitch Heading Utility */
+/* Glitch effects removed – using simple glass text style */
+
+/* Simple Glass Text Effect */
+.gradient-heading {
+  position: relative;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  display: block;
+  text-align: center;
+  font-size: clamp(4rem, 10vw, 8rem);
+  color: transparent;
+  background: linear-gradient(135deg, #e0e0e0 5%, #a0e0ff 40%, #c0f0ff 80%, #e0ffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5),
+    -3px -3px 6px rgba(255, 255, 255, 0.4);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+}
+
+/* Optional hover effect for a gentle glow */
+.gradient-heading:hover {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-secondary);
+  border-radius: 5px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Neon Text Effect - Only in Dark Mode */
+[data-theme='dark'] .neon-text {
+  text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary);
+}
+
+[data-theme='dark'] .neon-text-secondary {
+  text-shadow: 0 0 10px var(--accent-secondary), 0 0 20px var(--accent-secondary);
+}
+
+/* Light Mode Text - Clean and Sharp (Handled by Text Gradient above for H1/H2) */
+[data-theme='light'] .neon-text,
+[data-theme='light'] .neon-text-secondary {
+  text-shadow: none;
+  font-weight: 700;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
